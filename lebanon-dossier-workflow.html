@@ -1,0 +1,608 @@
+<title>Lebanon Dossier Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root{
+  --ground:#EAEDEE;
+  --surface:#F8F9F9;
+  --surface-2:#E1E6E8;
+  --ink:#101A20;
+  --ink-2:#3D4E58;
+  --ink-3:#697C87;
+  --rule:#C6CFD3;
+  --rule-soft:#D8DEE1;
+  --accent:#10606F;
+  --accent-soft:#D5E6E9;
+  --amber:#8A6410;
+  --amber-soft:#EFE4C9;
+  --rust:#8E3626;
+  --rust-soft:#F0DAD5;
+  --shadow:0 1px 2px rgba(16,26,32,.06),0 8px 24px -16px rgba(16,26,32,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1418;
+    --surface:#141D22;
+    --surface-2:#1C272D;
+    --ink:#DEE6E9;
+    --ink-2:#A8B8C0;
+    --ink-3:#7C8F9A;
+    --rule:#2B383F;
+    --rule-soft:#222D34;
+    --accent:#4EA7B8;
+    --accent-soft:#12333A;
+    --amber:#C99A3C;
+    --amber-soft:#332811;
+    --rust:#C97B67;
+    --rust-soft:#361D17;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1418;
+  --surface:#141D22;
+  --surface-2:#1C272D;
+  --ink:#DEE6E9;
+  --ink-2:#A8B8C0;
+  --ink-3:#7C8F9A;
+  --rule:#2B383F;
+  --rule-soft:#222D34;
+  --accent:#4EA7B8;
+  --accent-soft:#12333A;
+  --amber:#C99A3C;
+  --amber-soft:#332811;
+  --rust:#C97B67;
+  --rust-soft:#361D17;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:17.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 28px 120px}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4,.label,.eyebrow,.rail-num,th,.btn{font-family:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+h1{font-size:clamp(2.1rem,5.2vw,3.35rem);line-height:1.02;font-weight:700;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2.9vw,1.85rem);line-height:1.12;font-weight:600;letter-spacing:-.018em;margin:0;text-wrap:balance}
+h3{font-size:1.08rem;line-height:1.28;font-weight:600;letter-spacing:-.008em;margin:0 0 .5rem;text-wrap:balance}
+h4{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .55rem}
+p{margin:0 0 1rem;max-width:66ch}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:-.01em}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.label{font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:1.16rem;line-height:1.55;color:var(--ink-2);max-width:60ch}
+ul,ol{margin:0 0 1rem;padding-left:1.15rem;max-width:66ch}
+li{margin-bottom:.42rem}
+li::marker{color:var(--ink-3)}
+ul.tight li,ol.tight li{margin-bottom:.24rem}
+
+/* ---------- masthead ---------- */
+header.mast{
+  border-bottom:1px solid var(--rule);
+  padding:64px 0 40px;
+  margin-bottom:0;
+}
+.mast-meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--ink-3);
+  margin-bottom:30px;
+}
+.mast-meta span{white-space:nowrap}
+.mast-meta b{color:var(--accent);font-weight:500}
+.mast h1{margin-bottom:20px}
+.mast .lede{margin-bottom:0}
+
+/* ---------- notices ---------- */
+.notice{
+  border:1px solid var(--rule);
+  border-left:3px solid var(--rust);
+  background:var(--surface);
+  padding:20px 24px;
+  margin:32px 0;
+  border-radius:2px;
+}
+.notice.amber{border-left-color:var(--amber)}
+.notice.accent{border-left-color:var(--accent)}
+.notice p:last-child{margin-bottom:0}
+.notice h4{color:var(--rust)}
+.notice.amber h4{color:var(--amber)}
+.notice.accent h4{color:var(--accent)}
+
+/* ---------- index ---------- */
+.index{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px;background:var(--rule-soft);
+  border:1px solid var(--rule-soft);
+  margin:40px 0 8px;border-radius:2px;overflow:hidden;
+}
+.index a{
+  background:var(--surface);padding:16px 18px;text-decoration:none;color:var(--ink);
+  display:flex;flex-direction:column;gap:5px;transition:background .15s;
+}
+.index a:hover,.index a:focus-visible{background:var(--surface-2)}
+.index .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--accent)}
+.index .t{font-family:"Archivo",sans-serif;font-weight:600;font-size:.95rem;letter-spacing:-.01em;line-height:1.25}
+.index .d{font-size:.83rem;color:var(--ink-3);line-height:1.4}
+
+/* ---------- phases ---------- */
+section.phase{
+  display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 32px;
+  padding:52px 0;border-top:1px solid var(--rule);
+}
+section.phase:first-of-type{border-top:none}
+.rail{position:relative}
+.rail-num{
+  position:sticky;top:24px;
+  font-size:2.6rem;font-weight:700;line-height:.85;letter-spacing:-.04em;
+  color:var(--accent);opacity:.9;
+}
+.rail-tag{
+  position:sticky;top:76px;display:block;margin-top:8px;
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;line-height:1.4;
+  color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;
+}
+.body>*:first-child{margin-top:0}
+.body h2{margin-bottom:14px}
+.body h3{margin-top:30px}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--rule-soft);
+  border-radius:3px;padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);
+}
+.card h3{margin-top:0}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;margin:22px 0}
+.grid2 .card{margin:0}
+
+/* lane cards get a hue-coded top edge, one per analytic lane */
+.lane{border-top:2px solid var(--accent)}
+.lane.b{border-top-color:var(--amber)}
+.lane.c{border-top-color:var(--rust)}
+.lane .label{color:var(--accent)}
+.lane.b .label{color:var(--amber)}
+.lane.c .label{color:var(--rust)}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;margin:22px 0;border:1px solid var(--rule-soft);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th{
+  text-align:left;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);padding:12px 16px;border-bottom:1px solid var(--rule);
+  background:var(--surface-2);white-space:nowrap;vertical-align:bottom;
+}
+td{padding:11px 16px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.48;color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink);font-weight:500}
+td.m,th.m{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{caption-side:bottom;text-align:left;padding:10px 16px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--rule-soft)}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;
+  padding:2px 7px;border-radius:2px;background:var(--accent-soft);color:var(--accent);
+  white-space:nowrap;letter-spacing:-.01em;
+}
+.chip.a{background:var(--amber-soft);color:var(--amber)}
+.chip.r{background:var(--rust-soft);color:var(--rust)}
+
+/* ---------- checklist ---------- */
+ul.check{list-style:none;padding-left:0;max-width:68ch}
+ul.check li{
+  position:relative;padding-left:26px;margin-bottom:.5rem;
+}
+ul.check li::before{
+  content:"";position:absolute;left:0;top:.52em;
+  width:11px;height:11px;border:1.5px solid var(--rule);border-radius:2px;background:var(--surface);
+}
+
+/* ---------- worked example ---------- */
+.chain{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);border-radius:3px;margin:22px 0}
+.chain .step{background:var(--surface);padding:16px 20px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:baseline}
+.chain .step .label{margin:0;padding-top:2px}
+.chain .step p{margin:0;font-size:.94rem}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);margin-top:60px;padding-top:28px;color:var(--ink-3);font-size:.86rem}
+footer p{max-width:70ch}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px 80px}
+  section.phase{grid-template-columns:1fr;gap:0;padding:40px 0}
+  .rail{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+  .rail-num,.rail-tag{position:static;font-size:1.5rem;margin:0}
+  .rail-tag{font-size:.66rem}
+  .chain .step{grid-template-columns:1fr;gap:6px}
+}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="mast-meta">
+    <span><b>PRODUCT</b> Analytic workflow</span>
+    <span><b>SUBJECT</b> Lebanon</span>
+    <span><b>COVERS</b> Sections III &amp; IV</span>
+    <span><b>SOURCING</b> OSINT only</span>
+    <span><b>HANDLING</b> TLP:CLEAR</span>
+  </div>
+  <h1>Lebanon Dossier Workflow</h1>
+  <p class="lede">A six-phase method for turning the illicit-economies, resource-governance and migration syllabus into a sourced, defensible assessment — with the collection plan, grading scheme and challenge steps written out.</p>
+</header>
+
+<div class="notice">
+  <h4>Read this before you start</h4>
+  <p>I could not open <code>elearning-analystproject.eu</code>. This sandbox routes all traffic through an egress proxy that refused the connection to that host (<code>403</code> on CONNECT), and the server-side fetcher returned <code>EGRESS_BLOCKED</code> for the same domain. That is a network policy on my environment, not a login wall — so credentials would not change the outcome, and I have not asked you for any. <strong>Nothing below reflects the actual course material.</strong> It is built from the topic list you pasted. If the course specifies its own report template, marking rubric or house tradecraft standard, that supersedes this document — paste it in and I will fold it in.</p>
+</div>
+
+<nav class="index" aria-label="Phase index">
+  <a href="#p1"><span class="n">PHASE 1</span><span class="t">Frame</span><span class="d">Terms of reference, requirements, recency triage</span></a>
+  <a href="#p2"><span class="n">PHASE 2</span><span class="t">Plan collection</span><span class="d">EEI matrix and the named Lebanon source base</span></a>
+  <a href="#p3"><span class="n">PHASE 3</span><span class="t">Collect &amp; grade</span><span class="d">Admiralty grading, archiving, bias controls</span></a>
+  <a href="#p4"><span class="n">PHASE 4</span><span class="t">Analyse</span><span class="d">Three lanes, then the causal spine into Section IV</span></a>
+  <a href="#p5"><span class="n">PHASE 5</span><span class="t">Challenge</span><span class="d">Assumptions, ACH, scenarios, confidence language</span></a>
+  <a href="#p6"><span class="n">PHASE 6</span><span class="t">Draft &amp; deliver</span><span class="d">Architecture, graphics, QC gate, ethics gate</span></a>
+</nav>
+
+<!-- ============ PHASE 1 ============ -->
+<section class="phase" id="p1">
+  <div class="rail"><div class="rail-num">1</div><span class="rail-tag">Frame</span></div>
+  <div class="body">
+    <h2>Frame the question before you collect anything</h2>
+    <p>The single most common failure on a brief this wide is starting with a search engine. The syllabus gives you fifteen-odd bullet points across two sections; treated as fifteen mini-essays, they produce a descriptive report with no argument. Treated as <strong>intelligence requirements</strong>, they produce an assessment.</p>
+
+    <h3>1.1 Write a one-page Terms of Reference</h3>
+    <p>Fix these six things in writing, and do not change them silently later:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th style="width:22%">Element</th><th>What to pin down</th></tr></thead>
+        <tbody>
+          <tr><td>Customer</td><td>Who acts on this? Assume an EU policy or law-enforcement reader unless told otherwise — that decides what "so what" means and why Section IV asks specifically about <em>impact on the EU</em>.</td></tr>
+          <tr><td>Decision supported</td><td>e.g. calibrating EU-Lebanon assistance conditionality, Frontex route prioritisation, sanctions targeting. Name one. It disciplines everything downstream.</td></tr>
+          <tr><td>Geographic scope</td><td>Lebanon; the Syrian border districts (Bekaa, Akkar, Hermel); the southern border strip; Lebanese EEZ blocks; and the maritime corridor to Cyprus, Greece and Italy. State what you exclude.</td></tr>
+          <tr><td>Timeframe</td><td>Recommended: <span class="chip">2019 → present</span> as the structural baseline (financial collapse as the hinge), with <span class="chip a">2023 → present</span> as the assessed period. Two horizons stop you conflating chronic decay with acute shock.</td></tr>
+          <tr><td>Sourcing basis</td><td>Declare OSINT-only. If the course permits interviews, that triggers the ethics gate in Phase 6 <em>before</em> you contact anyone.</td></tr>
+          <tr><td>Handling</td><td>Traffic Light Protocol marking, PII policy, and a statement that no individual is named except where already a matter of public judicial or sanctions record.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.2 Convert the syllabus into numbered requirements</h3>
+    <p>Give every bullet a reference code and rewrite it as a question that has an answer. <code>IR</code> = intelligence requirement (the question the reader has); <code>EEI</code> = essential element of information (the specific fact that would answer it). You will cite these codes in your collection plan, your evidence register and your key judgements, so a marker can trace any sentence back to the requirement it serves.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="m">Code</th><th>Syllabus bullet</th><th>Rewritten as an answerable requirement</th></tr></thead>
+        <tbody>
+          <tr><td class="m">IR-3.1</td><td>Polluted rivers, water, agricultural collapse</td><td>To what extent has water-quality and irrigation failure — as opposed to price and input shocks — driven the contraction in Lebanese agricultural output, and where is that contraction geographically concentrated?</td></tr>
+          <tr><td class="m">IR-3.2</td><td>Wildfires, extreme heat, resource conflict</td><td>Is there evidence that heat and fire events have moved from environmental stress into localised competition over water and land, and at what administrative level is that competition being managed or not managed?</td></tr>
+          <tr><td class="m">IR-3.3</td><td>Destruction of critical water assets</td><td>Which water infrastructure assets have been damaged or destroyed since 2023, by what mechanism, and what population depends on each?</td></tr>
+          <tr><td class="m">IR-3.4</td><td>Land destruction, southern border</td><td>What is the measurable land-cover and agricultural-use change in the southern border districts, and what does it imply for return and livelihood recovery?</td></tr>
+          <tr><td class="m">IR-3.5</td><td>Qana and Karish gas fields</td><td>What is the <em>current</em> commercial and legal status of each, and does the hydrocarbon file plausibly alter Lebanon's fiscal trajectory or its escalation risk within the assessed period?</td></tr>
+          <tr><td class="m">IR-3.6</td><td>National Agriculture Strategy 2020–2025</td><td>Measured against its own published objectives and indicators, which NAS commitments were delivered, which lapsed, and what does the delivery pattern reveal about state capacity?</td></tr>
+          <tr><td class="m">IR-3.7</td><td>Captagon production and smuggling</td><td>How has the Lebanese role in captagon production, consolidation and export changed, what is the evidentiary basis for each claimed change, and what is the exposure to EU territory?</td></tr>
+          <tr><td class="m">IR-3.8</td><td>Weapons smuggling</td><td>What are the documented supply routes and transfer methods, and which are supported by seizure or judicial evidence rather than assertion?</td></tr>
+          <tr><td class="m">IR-3.9</td><td>Routes and cross-border crime affecting the EU</td><td>Which Lebanon-linked criminal flows have produced enforcement events inside the EU, and through which entry points?</td></tr>
+          <tr><td class="m">IR-3.10</td><td>Black-market money and armed-group funding</td><td>Through what mechanisms does value move in a cash-dominant, largely de-banked economy, and which of those mechanisms are documented as financing armed actors?</td></tr>
+          <tr><td class="m">IR-4.1</td><td>Push and pull factors</td><td>Which drivers are decisive versus contributory, and how do mobility-constraining laws, documentation regimes and connectivity restrictions function as push factors in their own right?</td></tr>
+          <tr><td class="m">IR-4.2</td><td>Trafficking and smuggling modus operandi</td><td>How are the facilitation networks organised — hierarchy, franchise or brokered chain — and what is the evidentiary basis for any claimed link to terrorism?</td></tr>
+          <tr><td class="m">IR-4.3</td><td>Route mapping</td><td>What are the primary land, sea and air corridors toward the EU, which hotspots and hubs anchor them, and how have they shifted across the assessed period?</td></tr>
+        </tbody>
+      </table>
+      <caption>Adapt the wording, keep the codes. Thirteen requirements is already a lot for one report — if you must cut, cut breadth, not depth.</caption>
+    </div>
+
+    <div class="notice amber">
+      <h4>1.3 Recency triage — do this first, not last</h4>
+      <p>Lebanon's file has had two discontinuities that invalidate large parts of the standing literature. The <strong>September–November 2024 escalation and subsequent ceasefire</strong> reset the southern border, water and agriculture picture. The <strong>fall of the Assad government in December 2024</strong> reset the entire Syria-Lebanon smuggling architecture that most captagon analysis was built on. Anything written before those dates is <em>historical baseline</em>, not current state, and must be labelled as such in your notes the moment you file it.</p>
+      <p>Build a dated timeline of discontinuities before collection, and re-verify every structural claim against post-discontinuity reporting. My own knowledge has a cutoff and cannot be your source for current status — treat everything I have asserted here as a lead to verify, including the two events above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHASE 2 ============ -->
+<section class="phase" id="p2">
+  <div class="rail"><div class="rail-num">2</div><span class="rail-tag">Collection plan</span></div>
+  <div class="body">
+    <h2>Plan collection against the requirements</h2>
+    <p>A collection plan is a table, not an intention. One row per EEI. Fill the first four columns before you open a browser; the last three fill in as you work. Keep it in a spreadsheet — it becomes your progress tracker and your gap analysis in Phase 5.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="m">EEI</th><th>Indicator sought</th><th>Source class</th><th>Named source</th><th class="m">Grade</th><th>Retrieved</th><th>Gap?</th></tr></thead>
+        <tbody>
+          <tr><td class="m">3.1a</td><td>Litani basin water-quality measurements, multi-year</td><td>Official / academic</td><td>Litani River Authority; peer-reviewed basin studies</td><td class="m">B2</td><td>—</td><td>—</td></tr>
+          <tr><td class="m">3.1b</td><td>Cultivated area and yield change by district</td><td>IO statistical</td><td>FAO; Ministry of Agriculture; CAS</td><td class="m">B2</td><td>—</td><td>—</td></tr>
+          <tr><td class="m">3.4a</td><td>Land-cover change, southern border, 2023 vs current</td><td>Geospatial</td><td>Sentinel-2 via Copernicus Browser</td><td class="m">A2</td><td>—</td><td>—</td></tr>
+          <tr><td class="m">3.7a</td><td>Seizure events with Lebanese origin or transit</td><td>Enforcement / media</td><td>National customs releases; UNODC; specialist trackers</td><td class="m">C3</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <caption>Four illustrative rows. A full plan for this brief runs to roughly 40–60.</caption>
+    </div>
+
+    <h3>2.1 The source base, by class</h3>
+    <p>Named starting points. None of these is authoritative on its own; the point is to have at least two <em>independent</em> classes behind every key judgement.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Lebanese official</h4>
+        <p>Central Administration of Statistics; Ministry of Energy and Water; Ministry of Agriculture; Litani River Authority; Lebanese Petroleum Administration (licensing rounds, block maps); Banque du Liban circulars; Lebanese Armed Forces and Internal Security Forces communiqués; the <em>Official Gazette</em> for legislation.</p>
+      </div>
+      <div class="card">
+        <h4>UN and international financial</h4>
+        <p>UNHCR (registration, intentions surveys); IOM Displacement Tracking Matrix; OCHA situation reports; UNDP; FAO and the FAO-supported agriculture files; UNODC on drug flows; UNIFIL reporting and the Secretary-General's periodic reports to the Security Council on Resolution 1701; World Bank <em>Lebanon Economic Monitor</em>; IMF Article IV.</p>
+      </div>
+      <div class="card">
+        <h4>EU institutional</h4>
+        <p>EUAA country-of-origin information reports; Frontex risk analyses and quarterly route data; Europol SOCTA and organised-crime threat products; the EU Drugs Agency (EUDA, formerly EMCDDA); EU consolidated sanctions list; EEAS and Council conclusions on Lebanon; EU-Lebanon assistance package documentation.</p>
+      </div>
+      <div class="card">
+        <h4>Geospatial and technical</h4>
+        <p>Copernicus Browser and the Copernicus Emergency Management Service for Sentinel-1/2 imagery; NASA FIRMS for active fire and burned-area detection; Landsat archives for long baselines; AIS traffic services for maritime patterns; ADS-B services for air corridors; UN Comtrade and national mirror statistics for trade anomalies.</p>
+      </div>
+      <div class="card">
+        <h4>Judicial and enforcement record</h4>
+        <p>Indictments and court records in destination states — these are the highest-value open source on smuggling network structure, because they are adversarially tested. National prosecutor and customs press releases. OFAC and EU designation notices, which carry narrative justifications naming mechanisms and intermediaries.</p>
+      </div>
+      <div class="card">
+        <h4>Research and specialist</h4>
+        <p>International Crisis Group; Carnegie Middle East Center; Chatham House; Lebanese Center for Policy Studies; Triangle; The Policy Initiative; COAR; New Lines Institute and the specialist captagon literature; academic work on the Litani basin and on Lebanese informal finance.</p>
+      </div>
+    </div>
+
+    <div class="notice accent">
+      <h4>Language is a sourcing requirement, not a bonus</h4>
+      <p>An English-only evidence base on this topic is structurally biased toward international-organisation framing and will miss municipal-level detail entirely. Work Arabic and French sources directly — <em>Al-Akhbar</em>, <em>Nidaa al-Watan</em>, <em>Annahar</em>, <em>L'Orient-Le Jour</em>, <em>Al-Modon</em>, <em>Legal Agenda</em> — spanning the political spectrum, and record each outlet's alignment in your register so you can weight it. Where you rely on machine translation, mark the claim and confirm anything load-bearing against a second rendering.</p>
+    </div>
+
+    <h3>2.2 Stand up the evidence register</h3>
+    <p>One row per <em>fact</em>, not per document. Columns: <span class="mono">EEI code · claim as stated · source · publication date · retrieval date · URL · archive URL · reliability grade · credibility grade · language · corroborating row IDs · notes</span>. This is what lets you answer "where does that number come from?" instantly, and it is what turns a three-week collection effort into something you can still write from in week five.</p>
+  </div>
+</section>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="phase" id="p3">
+  <div class="rail"><div class="rail-num">3</div><span class="rail-tag">Collect &amp; grade</span></div>
+  <div class="body">
+    <h2>Collect, grade and archive</h2>
+
+    <h3>3.1 Grade every source on two axes</h3>
+    <p>Use the Admiralty scheme. Reliability is a property of the <em>source</em>; credibility is a property of the <em>specific claim</em>. They are independent — a highly reliable institution can relay a doubtful figure, and that combination (<span class="mono">A5</span>) is exactly what the scheme exists to make visible.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="m" style="width:14%">Reliability</th><th style="width:36%">Of the source</th><th class="m" style="width:14%">Credibility</th><th>Of this claim</th></tr></thead>
+        <tbody>
+          <tr><td class="m">A</td><td>Completely reliable — long record, no known failures</td><td class="m">1</td><td>Confirmed by independent sources</td></tr>
+          <tr><td class="m">B</td><td>Usually reliable — minor doubts</td><td class="m">2</td><td>Probably true — consistent with other information</td></tr>
+          <tr><td class="m">C</td><td>Fairly reliable</td><td class="m">3</td><td>Possibly true — some corroboration</td></tr>
+          <tr><td class="m">D</td><td>Not usually reliable</td><td class="m">4</td><td>Doubtful — not corroborated, tension with known facts</td></tr>
+          <tr><td class="m">E</td><td>Unreliable</td><td class="m">5</td><td>Improbable — contradicted by other information</td></tr>
+          <tr><td class="m">F</td><td>Reliability cannot be judged</td><td class="m">6</td><td>Truth cannot be judged</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Rule:</strong> no key judgement rests on a single source, and nothing graded below <span class="mono">C3</span> supports a key judgement without an explicit caveat in the text.</p>
+
+    <h3>3.2 Archive on contact</h3>
+    <p>Lebanese ministry pages, PDF annexes and statistical portals go offline without notice, and reporting on smuggling is routinely amended or pulled. Push every source to a web archive and save a local PDF <em>at the moment you cite it</em>, with the retrieval date. A dead footnote in week five is an unrecoverable claim.</p>
+
+    <h3>3.3 Bias controls to write into your notes now</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Seizure data</h4>
+        <p>Seizures measure <em>enforcement activity and reporting practice</em>, not production or flow. A rise can mean more drugs, better interdiction, a policy campaign, or one large atypical consignment. Never convert seizure totals into production estimates. Report them as events with locations and methods.</p>
+      </div>
+      <div class="card">
+        <h4>Registration and displacement data</h4>
+        <p>Registration figures measure who registered, under what incentives, at that time. Where registration has been suspended, restricted or politically discouraged, the series breaks — and the break looks like a decline. Always read the methodology note before using a trend.</p>
+      </div>
+      <div class="card">
+        <h4>Arrival statistics</h4>
+        <p>Detected irregular arrivals measure detection. Route-share shifts can reflect patrol posture rather than smuggler behaviour. Cross-read arrival counts against departure-side reporting and against asylum-application data in the destination state.</p>
+      </div>
+      <div class="card">
+        <h4>Attribution claims</h4>
+        <p>On armed-group financing and state complicity, much reporting originates with interested parties. Trace every claim to its first appearance — repetition across ten outlets that all cite one anonymous briefing is one source, not ten. Log the chain in your register.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="phase" id="p4">
+  <div class="rail"><div class="rail-num">4</div><span class="rail-tag">Analyse</span></div>
+  <div class="body">
+    <h2>Analyse in three lanes, then join them</h2>
+    <p>Run the lanes in parallel but keep their evidence separate until the synthesis step. The brief explicitly asks Section IV to <em>connect the findings across Sections I–III</em> — that connection is the assessed skill, and it is only credible if the underlying lanes were built independently rather than assembled to support a conclusion you already had.</p>
+
+    <div class="grid2">
+      <div class="card lane">
+        <span class="label">Lane A</span>
+        <h3>Resource governance</h3>
+        <p>Frame it as environmental security: a physical change, a governance failure that should have absorbed it, and a social consequence. For each of IR-3.1 to IR-3.4, establish the physical baseline from imagery or measurement, then name the institution formally responsible and assess why it did not act — mandate gap, funding collapse, political capture or conflict damage. That "who was supposed to" step is what separates analysis from description.</p>
+        <p>For <strong>IR-3.6</strong>, assess the National Agriculture Strategy against its own published indicators and targets — not against a general impression of decline. Delivered, partially delivered, lapsed, never funded. The distribution across those four categories is your finding about state capacity.</p>
+        <p>For <strong>IR-3.5</strong>, separate three questions that are routinely merged: the maritime boundary settlement, the commercial exploration result in the Lebanese block, and the producing field on the other side of the line. Verify the current status of each independently — this is a file where confidently repeated claims have gone stale.</p>
+      </div>
+      <div class="card lane b">
+        <span class="label">Lane B</span>
+        <h3>Illicit economies</h3>
+        <p>Use <strong>crime script analysis</strong> — decompose each flow into stages: input supply, production, consolidation, concealment, transit, entry, distribution, and repatriation of proceeds. Then ask, per stage, who performs it, what it requires, and where it is vulnerable. This produces a structure a reader can act on, and it forces you to notice which stages you actually have evidence for.</p>
+        <p>Layer the <strong>financial</strong> analysis on top rather than treating it as a separate topic: in a cash-dominant, largely de-banked economy, the money mechanism <em>is</em> the network's shape. Look at exchange houses, hawala, trade-based value transfer, cash couriering and cryptocurrency at the margins — and use sanctions designation narratives, which often name mechanisms and intermediary roles explicitly.</p>
+        <p>Treat post-December-2024 Syria as a live variable across every script, not a footnote. Where routes, protection arrangements or production geography have changed, say what you assess changed and on what evidence.</p>
+      </div>
+      <div class="card lane c">
+        <span class="label">Lane C</span>
+        <h3>Migration</h3>
+        <p>Build a <strong>push/pull matrix</strong> that separates decisive from contributory drivers and marks direction of travel. Give the syllabus's technological and legal drivers real weight: documentation and residency regimes, renewal costs, exit-permit practice, connectivity and platform access, and enforcement changes in transit and destination states all shape both the decision to move and the choice of route.</p>
+        <p>For <strong>modus operandi</strong>, characterise network type rather than narrating incidents: is facilitation a hierarchical organisation, a franchise, or a brokered chain of independent specialists — recruiter, safe-house keeper, boat provider, pilot, financier? Each implies different disruption points and different EU-side visibility.</p>
+        <p>On the <strong>terrorism nexus</strong>, set the evidentiary bar before you look: judicial findings and designation records count; assertion and inference from co-location do not. Reporting a well-evidenced absence of linkage is a legitimate and useful finding.</p>
+      </div>
+    </div>
+
+    <h3>4.1 The synthesis step: build the causal spine, then attack it</h3>
+    <p>Draw the chain explicitly — resource and governance failure → livelihood loss and displacement → expansion of illicit livelihoods and of facilitation capacity → route formation toward the EU. Then subject it to three tests before you commit a word of Section IV to paper:</p>
+    <ol>
+      <li><strong>Directionality.</strong> For each link, could the arrow run the other way, or both ways? Illicit economies are as much a cause of governance failure as a consequence of it.</li>
+      <li><strong>Necessity.</strong> Remove one link. Does the outcome still follow through another path? If yes, that link is contributory, not decisive — and your text should say so.</li>
+      <li><strong>Confounders.</strong> Is there a factor sitting behind two links that explains both — currency collapse, conflict, a regional policy change — such that the connection you drew between them is spurious?</li>
+    </ol>
+    <p>Only links that survive all three become assertions. The rest become "associated with", with the reason stated. Readers of this kind of product are used to seeing every social problem chained to migration by assertion; surviving the test is what makes your version worth reading.</p>
+  </div>
+</section>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="phase" id="p5">
+  <div class="rail"><div class="rail-num">5</div><span class="rail-tag">Challenge</span></div>
+  <div class="body">
+    <h2>Challenge your own draft findings</h2>
+    <p>Budget real time for this — a day in a five-week schedule. Skipping it is the difference between a report and an assessment.</p>
+
+    <h3>5.1 Key assumptions check</h3>
+    <p>List every assumption your argument rests on. For each: what would have to be true, how confident are you, what happens to the assessment if it is wrong, and what evidence would settle it? Typical candidates on this brief — that displacement figures approximate actual movement; that seizure trends track flow; that pre-2025 network descriptions still hold; that stated intention to migrate predicts departure.</p>
+
+    <h3>5.2 Analysis of competing hypotheses on the genuinely contested questions</h3>
+    <p>Do not run ACH on everything. Run it on two or three questions where the evidence genuinely admits more than one reading, and where your answer changes the assessment. Candidates:</p>
+    <ul class="tight">
+      <li>Is the Lebanese role in the captagon trade primarily <em>territorial</em> (transit and export infrastructure) or <em>productive</em>, and has that balance shifted since the change in Syria?</li>
+      <li>Are maritime departures from the north organised by established networks, or opportunistically brokered by local actors with boats?</li>
+      <li>Is agricultural contraction in the Bekaa driven principally by water and input failure, or by the relative returns of illicit cultivation?</li>
+    </ul>
+    <p>The method matters: list hypotheses first, then evidence, and score each item by how <em>inconsistent</em> it is with each hypothesis. You are trying to eliminate, not to confirm. Diagnostic evidence — the kind consistent with one hypothesis and not the others — is worth ten pieces of evidence consistent with all of them.</p>
+
+    <h3>5.3 Indicators and warnings</h3>
+    <p>Specify in advance what would signal a change, so the reader can monitor rather than re-commission. Make each observable and attributable to a named source: departure-event frequency from specific coastal points; asylum-application shifts in the primary destination state; price movements in exchange-house rates; water-allocation disputes reaching municipal or judicial record; interdiction posture changes in transit states.</p>
+
+    <h3>5.4 Scenarios and estimative language</h3>
+    <p>Close with three 12–18 month trajectories — not best/worst/likely, which invites the reader to take the middle, but three <em>differently-driven</em> futures, each with the indicator set that would confirm it early. Then apply a consistent probability yardstick, and use it everywhere:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="m" style="width:22%">Range</th><th style="width:30%">Term</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr><td class="m">01–05%</td><td>Almost no chance / remote</td><td>Evidence points firmly the other way</td></tr>
+          <tr><td class="m">05–20%</td><td>Very unlikely / highly improbable</td><td>Possible but poorly supported</td></tr>
+          <tr><td class="m">20–45%</td><td>Unlikely / improbable</td><td>Real possibility, evidence weighs against</td></tr>
+          <tr><td class="m">45–55%</td><td>Roughly even chance</td><td>Evidence genuinely balanced — say so plainly</td></tr>
+          <tr><td class="m">55–80%</td><td>Likely / probable</td><td>Evidence weighs in favour</td></tr>
+          <tr><td class="m">80–95%</td><td>Very likely / highly probable</td><td>Strong, corroborated support</td></tr>
+          <tr><td class="m">95–99%</td><td>Almost certain</td><td>Multiple independent high-grade sources</td></tr>
+        </tbody>
+      </table>
+      <caption>Keep probability separate from confidence. Probability is how likely the thing is; confidence is how good your evidence is. "Likely, with low confidence" is a coherent and often honest judgement.</caption>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHASE 6 ============ -->
+<section class="phase" id="p6">
+  <div class="rail"><div class="rail-num">6</div><span class="rail-tag">Draft &amp; deliver</span></div>
+  <div class="body">
+    <h2>Draft, visualise and clear</h2>
+
+    <h3>6.1 Report architecture</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th style="width:34%">Component</th><th class="m" style="width:16%">Budget</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>Key judgements</td><td class="m">400–600 w</td><td>Five to eight numbered judgements, each with a probability term and a confidence level. Written last. A reader who stops here must still have the assessment.</td></tr>
+          <tr><td>Scope and methodology</td><td class="m">300 w</td><td>Requirements, period, sourcing basis, grading scheme, and — importantly — declared limitations.</td></tr>
+          <tr><td>Section III: resource governance</td><td class="m">1,800 w</td><td>Lane A, ordered by causal weight, not by syllabus order.</td></tr>
+          <tr><td>Section III: illicit economies</td><td class="m">1,800 w</td><td>Lane B, structured by crime script stage.</td></tr>
+          <tr><td>Section IV: drivers and routes</td><td class="m">2,200 w</td><td>Lane C plus the synthesis. Every push factor cross-references an IR code from Section III.</td></tr>
+          <tr><td>Outlook</td><td class="m">600 w</td><td>Scenarios and the indicator set.</td></tr>
+          <tr><td>Annexes</td><td class="m">—</td><td>Evidence register extract, source-grading table, chronology, map pack, gap statement.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.2 Graphics that carry argument</h3>
+    <p>Five graphics, each answering one question — not decoration:</p>
+    <ul class="tight">
+      <li><strong>Route map</strong> — land, sea and air corridors with hubs, annotated with the period each was dominant.</li>
+      <li><strong>Crime script diagram</strong> — stages across the top, actors and requirements below, evidence strength shaded per stage so gaps are visible.</li>
+      <li><strong>Causal spine</strong> — the Section III → IV chain, with link strength encoded and the failed tests from 4.1 shown as dotted.</li>
+      <li><strong>Change detection pair</strong> — before/after imagery for one water or land asset, same scale, same season, dated.</li>
+      <li><strong>Indicator dashboard</strong> — the warning set from 5.3 with current state.</li>
+    </ul>
+
+    <h3>6.3 Tradecraft QC gate</h3>
+    <ul class="check">
+      <li>Every judgement is traceable to an IR code and to rows in the evidence register.</li>
+      <li>Facts, assumptions and judgements are visibly distinguished in the prose.</li>
+      <li>Estimative terms are used consistently and drawn only from the yardstick.</li>
+      <li>Confidence levels are stated and justified by source grade and corroboration.</li>
+      <li>Alternative explanations are addressed where the evidence admits them.</li>
+      <li>No number appears without a source and a date.</li>
+      <li>Source limitations and collection gaps are stated, not buried.</li>
+      <li>The pre- and post-discontinuity distinction from 1.3 holds throughout.</li>
+      <li>Every archived link resolves.</li>
+    </ul>
+
+    <div class="notice">
+      <h4>6.4 Legal and ethical gate — clear before submission</h4>
+      <ul class="tight" style="margin-bottom:0">
+        <li><strong>No personal data of migrants or vulnerable individuals.</strong> No names, images, precise locations or identifying detail, in the text or in any graphic. Aggregate.</li>
+        <li><strong>Named individuals only from public record.</strong> Restrict to persons already named in judicial proceedings or official designation notices, and cite that record.</li>
+        <li><strong>No operational uplift.</strong> Describe network structure and modus operandi at the level of analysis, not instruction — no route timings, contact methods, concealment technique detail or evasion advice. If a passage would help someone move contraband or people, cut it; it is not needed for the assessment.</li>
+        <li><strong>Do no harm.</strong> Consider whether a finding could expose a community, a source or a class of people to reprisal or enforcement harm, and generalise where it could.</li>
+        <li><strong>Data protection.</strong> Handle any incidentally collected personal data in line with GDPR — minimise, do not retain, do not republish. Social media content is personal data even when public.</li>
+        <li><strong>Attribute honestly.</strong> Cite everything, including where you used machine translation or automated summarisation, and mark AI-assisted passages if the course requires it.</li>
+      </ul>
+    </div>
+
+    <h3>6.5 Worked example — IR-3.7 end to end</h3>
+    <div class="chain">
+      <div class="step"><span class="label">Requirement</span><p>How has the Lebanese role in captagon production and export changed, and what is the exposure to EU territory?</p></div>
+      <div class="step"><span class="label">Indicators</span><p>Seizure events with declared Lebanese origin or transit, by year and entry point; production-site enforcement actions inside Lebanon; concealment methods recorded in EU customs cases; designation notices naming Lebanese-based facilitation.</p></div>
+      <div class="step"><span class="label">Collection</span><p>Customs and prosecutor releases in EU landfall states; UNODC and EUDA reporting; Gulf and Jordanian interdiction announcements; Lebanese ISF and Customs communiqués; specialist tracking datasets; Arabic-language reporting on Bekaa enforcement.</p></div>
+      <div class="step"><span class="label">Grading</span><p>Customs releases <span class="chip">B2</span>; single-outlet claims of production relocation <span class="chip a">C3</span> pending corroboration; anonymous-briefing attributions of institutional protection <span class="chip r">D4</span> unless matched to a judicial or designation record.</p></div>
+      <div class="step"><span class="label">Bias control</span><p>Convert nothing into production volume. Present as event counts with method and entry point, and state explicitly that the series reflects enforcement posture in the reporting states.</p></div>
+      <div class="step"><span class="label">Challenge</span><p>ACH between territorial-transit and productive-role hypotheses; key assumption tested — that pre-December-2024 route descriptions still apply.</p></div>
+      <div class="step"><span class="label">Judgement</span><p>Written as: <em>direction of change</em> + <em>probability term</em> + <em>confidence</em> + <em>the evidence that would change it</em>. Never as a bare volume figure.</p></div>
+    </div>
+
+    <h3>6.6 Indicative five-week schedule</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="m" style="width:16%">Week</th><th style="width:34%">Focus</th><th>Output that must exist by Friday</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1</td><td>Frame and plan</td><td>Signed-off ToR; numbered IR/EEI list; discontinuity timeline; populated collection plan; empty evidence register live.</td></tr>
+          <tr><td class="m">2</td><td>Lane A + Lane B collection</td><td>Resource-governance and illicit-economy evidence graded and archived; NAS indicator assessment drafted; imagery pulled.</td></tr>
+          <tr><td class="m">3</td><td>Lane C + first synthesis</td><td>Push/pull matrix; route map draft; causal spine drawn and the three tests applied in writing.</td></tr>
+          <tr><td class="m">4</td><td>Challenge and draft</td><td>Key assumptions check; ACH on the contested questions; scenarios; full narrative draft with key judgements.</td></tr>
+          <tr><td class="m">5</td><td>QC, graphics, clear</td><td>Graphics finalised; tradecraft checklist signed; ethics gate cleared; links re-verified; submitted.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.7 Failure modes to watch for</h3>
+    <div class="grid2">
+      <div class="card"><h4>The syllabus-shaped report</h4><p>Fifteen headed subsections, one per bullet, no argument connecting them. Fix: order by causal weight and make Section IV do real synthesis work.</p></div>
+      <div class="card"><h4>Stale structural claims</h4><p>Describing arrangements that the 2024 discontinuities dissolved. Fix: date-stamp every structural assertion and re-verify against post-discontinuity sourcing.</p></div>
+      <div class="card"><h4>Seizures as volume</h4><p>The most common analytical error in this subject area. Fix: events, methods and entry points only.</p></div>
+      <div class="card"><h4>Assertion chains</h4><p>Ten citations that trace to one unnamed briefing. Fix: log first appearance for every claim in the register.</p></div>
+      <div class="card"><h4>Migration as inevitable outcome</h4><p>Chaining every problem to departure by assertion. Fix: the three tests in 4.1, with failures reported honestly.</p></div>
+      <div class="card"><h4>Unmarked confidence</h4><p>Mixing high- and low-grade evidence in the same confident register. Fix: the yardstick, applied without exception.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Provenance.</strong> This workflow was written from the topic list supplied by the requester. The course platform at elearning-analystproject.eu was unreachable from this environment — blocked by network egress policy, not by authentication — so no course material informed it, and no credentials were requested or used. Named sources, institutions and events are starting points for verification, not verified findings; confirm each against primary sources before relying on it.</p>
+</footer>
+
+</div>
